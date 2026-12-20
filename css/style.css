@@ -673,23 +673,6 @@ textarea:focus-visible {
 }
 
 /* ---------- 15. Profili i klientit (profil.html) ---------- */
-.te-dhenat-profilit {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.2rem 1rem;
-  margin: 0 0 1.5rem;
-}
-
-.te-dhenat-profilit dt {
-  font-weight: 600;
-  margin-top: 0.6rem;
-}
-
-.te-dhenat-profilit dd {
-  margin: 0;
-  overflow-wrap: anywhere; /* email-et e gjata nuk e zgjerojnë faqen në 360 px */
-}
-
 .butonat-profilit {
   display: flex;
   flex-wrap: wrap;
@@ -700,18 +683,4 @@ textarea:focus-visible {
   font-weight: 600;
   color: var(--jeshile);
   margin: 1rem 0 0;
-}
-
-.njoftimi-profilit:empty {
-  display: none;
-}
-
-@media (min-width: 700px) {
-  .te-dhenat-profilit {
-    grid-template-columns: max-content 1fr;
-  }
-
-  .te-dhenat-profilit dt {
-    margin-top: 0;
-  }
 }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ilaçe pa recetë për problemet e përditshme.">
+  <title>Farmaci | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html" aria-current="page">Farmaci</a></li>
+          <li><a href="skincare.html">Skincare</a></li>
+          <li><a href="vitamina.html">Vitamina</a></li>
+          <li><a href="suplemente.html">Suplemente fitnesi</a></li>
+          <li><a href="kontakti.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Farmaci</h1>
+        <p>Ilaçe pa recetë për problemet e përditshme. Para çdo blerjeje, farmacisti ju pyet për simptomat dhe ilaçet e tjera që merrni.</p>
+      </div>
+    </section>
+
+    <section class="seksion" aria-labelledby="titulli-produkteve">
+      <div class="permbajtesi">
+        <h2 id="titulli-produkteve">Produktet</h2>
+
+        <div class="kerkimi">
+          <label for="fusha-kerkimit">Kërko produkt sipas emrit</label>
+          <div class="kerkimi-rreshti">
+            <input type="search" id="fusha-kerkimit" name="kerkimi" placeholder="p.sh. krem, vitamina…" autocomplete="off">
+            <button type="button" id="butoni-shfaq-te-gjitha" class="buton buton-dyte">Shfaq të gjitha</button>
+          </div>
+          <p id="mesazhi-kerkimit" class="mesazh-kerkimi" role="status" hidden>Nuk u gjet asnjë produkt</p>
+        </div>
+
+        <div class="rrjeta rrjeta-produkte" id="lista-produkteve">
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Paracetamol 500 mg</h3>
+          <p>Tableta që ulin temperaturën dhe qetësojnë dhimbjen e lehtë, si dhimbja e kokës.</p>
+          <p class="etiketa">Kategoria: Dhimbje dhe temperaturë</p>
+          <p class="cmimi">2,50 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Ibuprofen 400 mg</h3>
+          <p>Anti-inflamator për dhimbje dhëmbi, muskujsh ose menstruale. Merret pas ushqimit.</p>
+          <p class="etiketa">Kategoria: Dhimbje dhe inflamacion</p>
+          <p class="cmimi">3,20 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Shurup kolle me gjethe urthi</h3>
+          <p>Shurup bimor që ndihmon në lirimin e kollës me gëlbazë te të rriturit dhe fëmijët.</p>
+          <p class="etiketa">Kategoria: Frymëmarrje</p>
+          <p class="cmimi">6,90 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Spraj hundor me ujë deti</h3>
+          <p>Pastron dhe lagështon hundën gjatë ftohjes ose alergjisë, pa substanca medicinale.</p>
+          <p class="etiketa">Kategoria: Kujdes për hundën</p>
+          <p class="cmimi">5,40 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Kripëra rihidratuese</h3>
+          <p>Pluhur që tretet në ujë për të rikthyer lëngjet dhe kripërat pas diarresë.</p>
+          <p class="etiketa">Kategoria: Tretje</p>
+          <p class="cmimi">4,10 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <h3 class="produkt-titulli">Xhel me arnikë për mavijosje</h3>
+          <p>Xhel freskues për mavijosjet dhe ënjtjet e vogla pas goditjeve ose sportit.</p>
+          <p class="etiketa">Kategoria: Lëndime të lehta</p>
+          <p class="cmimi">7,80 € <span>(çmim shembull)</span></p>
+        </article>
+        </div>
+
+        <p class="shenim">Kujdes: këto janë shembuj. Lexoni gjithmonë fletëudhëzuesin dhe pyesni farmacistin ose mjekun.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <p><strong>Avena</strong> · farmaci e lagjes. Projekt shkollor, jo farmaci e vërtetë.</p>
+      <p>Çmimet janë vetëm shembuj. Emrat e markave përmenden vetëm si tekst.</p>
+      <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni farmacistin ose mjekun.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

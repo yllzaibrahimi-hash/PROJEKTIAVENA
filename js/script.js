@@ -1,9 +1,10 @@
 /* =========================================================
    Avena – JavaScript
-   Ky skedar ngarkohet në çdo faqe. Ka tri pjesë të ndara:
+   Ky skedar ngarkohet në çdo faqe. Ka katër pjesë të ndara:
      A. Kërkimi i produkteve (faqet e departamenteve)
      B. Validimi i formularit (kontakti.html)
-     C. Kuizi "Zbuloni llojin e lëkurës" (skincare.html)
+     C. Kuizi "Zbuloni llojin e lëkurës" (mirembajtja-e-lekures.html)
+     D. Profili i klientit (profil.html)
    Çdo pjesë fillon vetëm nëse elementet e saj ekzistojnë në faqe.
    ========================================================= */
 
@@ -56,6 +57,163 @@ if (fushaKerkimit) {
   fushaKerkimit.addEventListener("input", kerkoProduktet); // "input" = sa herë shkruhet një shkronjë
   butoniShfaqTeGjitha.addEventListener("click", shfaqTeGjithaProduktet);
 }
+
+
+/* =========================================================
+   B. VALIDIMI I FORMULARIT
+   ========================================================= */
+
+const formulari = document.getElementById("formulari-kontaktit");
+const permbledhja = document.getElementById("permbledhja");
+
+// Shfaq një mesazh gabimi poshtë fushës dhe e ngjyros kufirin
+function shfaqGabim(idFushes, mesazhi) {
+  const fusha = document.getElementById(idFushes);
+  const vendiGabimit = document.getElementById("gabim-" + idFushes);
+  vendiGabimit.textContent = mesazhi;
+  fusha.classList.add("fushe-gabim");
+  fusha.setAttribute("aria-invalid", "true");
+}
+
+// Fshin mesazhin e gabimit kur fusha është në rregull
+function pastroGabim(idFushes) {
+  const fusha = document.getElementById(idFushes);
+  const vendiGabimit = document.getElementById("gabim-" + idFushes);
+  vendiGabimit.textContent = "";
+  fusha.classList.remove("fushe-gabim");
+  fusha.removeAttribute("aria-invalid");
+}
+
+// Emri: të paktën 3 karaktere pas trim() dhe pa numra
+function validoEmrin() {
+  const emri = document.getElementById("emri").value.trim();
+
+  if (emri.length < 3) {
+    shfaqGabim("emri", "Emri duhet të ketë të paktën 3 karaktere.");
+    return false;
+  }
+  if (/\d/.test(emri)) { // \d = çdo shifër nga 0 deri 9
+    shfaqGabim("emri", "Emri nuk duhet të përmbajë numra.");
+    return false;
+  }
+  pastroGabim("emri");
+  return true;
+}
+
+// Email: kontrollojmë formatin emer@domen.ext
+function validoEmailin() {
+  const email = document.getElementById("email").value.trim();
+  // Shprehja do: disa karaktere pa hapësirë e pa @, pastaj @, pastaj domeni, pika dhe të paktën 2 shkronja
+  const formatiEmailit = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (email === "") {
+    shfaqGabim("email", "Shkruani email-in.");
+    return false;
+  }
+  if (!formatiEmailit.test(email)) {
+    shfaqGabim("email", "Email-i nuk është në formatin e duhur, p.sh. emri@shembull.com.");
+    return false;
+  }
+  pastroGabim("email");
+  return true;
+}
+
+// Departamenti: nuk lejohet opsioni bosh "Zgjidhni"
+function validoDepartamentin() {
+  const departamenti = document.getElementById("departamenti").value;
+
+  if (departamenti === "") {
+    shfaqGabim("departamenti", "Zgjidhni një departament.");
+    return false;
+  }
+  pastroGabim("departamenti");
+  return true;
+}
+
+// Telefoni: vetëm shifra, nga 8 deri në 12
+function validoTelefonin() {
+  const telefoni = document.getElementById("telefoni").value.trim();
+  const vetemShifra = /^\d{8,12}$/; // nga fillimi (^) deri në fund ($): 8 deri 12 shifra
+
+  if (!vetemShifra.test(telefoni)) {
+    shfaqGabim("telefoni", "Telefoni duhet të ketë vetëm shifra, nga 8 deri në 12.");
+    return false;
+  }
+  pastroGabim("telefoni");
+  return true;
+}
+
+// Mesazhi: nuk është i detyrueshëm, por nëse shkruhet duhet të ketë të paktën 10 karaktere
+function validoMesazhin() {
+  const mesazhi = document.getElementById("mesazhi").value.trim();
+
+  if (mesazhi !== "" && mesazhi.length < 10) {
+    shfaqGabim("mesazhi", "Mesazhi duhet të ketë të paktën 10 karaktere.");
+    return false;
+  }
+  pastroGabim("mesazhi");
+  return true;
+}
+
+// Krijon një rresht <li> për përmbledhjen (me textContent, që teksti të mos lexohet si HTML)
+function shtoRreshtPermbledhjeje(lista, etiketa, vlera) {
+  const rreshti = document.createElement("li");
+  rreshti.textContent = etiketa + ": " + vlera;
+  lista.appendChild(rreshti);
+}
+
+// Tregon të dhënat e plotësuara dhe njoftimin se asgjë nuk u dërgua
+function shfaqPermbledhjen() {
+  permbledhja.innerHTML = ""; // pastrojmë përmbledhjen e vjetër
+
+  const titulli = document.createElement("h3");
+  titulli.textContent = "Përmbledhja e të dhënave";
+  permbledhja.appendChild(titulli);
+
+  const lista = document.createElement("ul");
+  shtoRreshtPermbledhjeje(lista, "Emri", document.getElementById("emri").value.trim());
+  shtoRreshtPermbledhjeje(lista, "Email", document.getElementById("email").value.trim());
+  shtoRreshtPermbledhjeje(lista, "Departamenti", document.getElementById("departamenti").value);
+  shtoRreshtPermbledhjeje(lista, "Telefoni", document.getElementById("telefoni").value.trim());
+
+  const mesazhi = document.getElementById("mesazhi").value.trim();
+  shtoRreshtPermbledhjeje(lista, "Mesazhi", mesazhi === "" ? "(pa mesazh)" : mesazhi);
+  permbledhja.appendChild(lista);
+
+  const njoftimi = document.createElement("p");
+  njoftimi.innerHTML = "<strong>Kjo është vetëm demonstrim: asgjë nuk u dërgua dhe nuk u ruajt.</strong>";
+  permbledhja.appendChild(njoftimi);
+
+  permbledhja.hidden = false;
+}
+
+// Funksioni kryesor: thirret kur shtypet butoni "Dërgo"
+function kontrolloFormularin(ngjarja) {
+  // Gjithmonë e ndalojmë dërgimin e vërtetë (rifreskimin e faqes)
+  ngjarja.preventDefault();
+
+  // I thërrasim të gjitha validimet, që të shfaqen të gjitha gabimet njëherësh
+  const emriOk = validoEmrin();
+  const emailiOk = validoEmailin();
+  const departamentiOk = validoDepartamentin();
+  const telefoniOk = validoTelefonin();
+  const mesazhiOk = validoMesazhin();
+
+  if (emriOk && emailiOk && departamentiOk && telefoniOk && mesazhiOk) {
+    shfaqPermbledhjen();
+  } else {
+    permbledhja.hidden = true; // fshehim përmbledhjen e vjetër nëse ka gabime
+    // Çojmë kursorin te fusha e parë me gabim
+    const fushaEPareGabim = formulari.querySelector(".fushe-gabim");
+    fushaEPareGabim.focus();
+  }
+}
+
+if (formulari) {
+  formulari.addEventListener("submit", kontrolloFormularin);
+}
+
+
 /* =========================================================
    C. KUIZI "ZBULONI LLOJIN E LËKURËS"
    ========================================================= */
@@ -269,4 +427,146 @@ if (butoniHapKuizin) {
   butoniMbrapa.addEventListener("click", shkoTePyetjaMeParshme);
   butoniRifillo.addEventListener("click", fillojKuizinNgaFillimi);
   document.addEventListener("keydown", mbyllMeEsc);
+}
+
+
+/* =========================================================
+   D. PROFILI I KLIENTIT (profil.html)
+   Profili ruhet vetëm në këtë shfletues me localStorage.
+   Përdorim sërish funksionet e validimit nga pjesa B
+   (validoEmrin, validoEmailin, validoTelefonin, validoDepartamentin),
+   sepse fushat kanë të njëjtat id.
+   ========================================================= */
+
+const CELESI_PROFILIT = "avena-profili"; // emri me të cilin ruhet profili në localStorage
+
+const formulariProfilit = document.getElementById("formulari-profilit");
+const pamjaProfilit = document.getElementById("pamja-profilit");
+const teDhenatProfilit = document.getElementById("te-dhenat-profilit");
+const njoftimiProfilit = document.getElementById("njoftimi-profilit");
+
+// Lexon profilin e ruajtur; kthen null nëse nuk ka profil
+// (try/catch: disa shfletues e bllokojnë localStorage, p.sh. në modalitet privat)
+function lexoProfilin() {
+  try {
+    const teksti = localStorage.getItem(CELESI_PROFILIT);
+    return teksti === null ? null : JSON.parse(teksti);
+  } catch (gabimi) {
+    return null;
+  }
+}
+
+// Ruan profilin si tekst JSON; kthen true nëse u ruajt
+function ruajProfilin(profili) {
+  try {
+    localStorage.setItem(CELESI_PROFILIT, JSON.stringify(profili));
+    return true;
+  } catch (gabimi) {
+    return false;
+  }
+}
+
+// Shton një rresht (emërtimi + vlera) në listën e profilit
+function shtoRreshtProfili(etiketa, vlera) {
+  const dt = document.createElement("dt");
+  dt.textContent = etiketa;
+  const dd = document.createElement("dd");
+  dd.textContent = vlera; // textContent: teksti nuk lexohet si HTML
+  teDhenatProfilit.appendChild(dt);
+  teDhenatProfilit.appendChild(dd);
+}
+
+// Fsheh formularin dhe tregon profilin e ruajtur
+function shfaqProfilin(profili) {
+  teDhenatProfilit.innerHTML = "";
+  shtoRreshtProfili("Emri", profili.emri);
+  shtoRreshtProfili("Email", profili.email);
+  shtoRreshtProfili("Telefoni", profili.telefoni);
+  shtoRreshtProfili("Departamenti i preferuar", profili.departamenti);
+  shtoRreshtProfili("Lloji i lëkurës", profili.lekura === "" ? "Nuk e di" : profili.lekura);
+  shtoRreshtProfili("Alergji ose shënime", profili.alergjite === "" ? "(asnjë)" : profili.alergjite);
+
+  formulariProfilit.hidden = true;
+  pamjaProfilit.hidden = false;
+}
+
+// Mbush fushat e formularit me të dhënat e ruajtura (për "Ndrysho")
+function plotesoFormularin(profili) {
+  document.getElementById("emri").value = profili.emri;
+  document.getElementById("email").value = profili.email;
+  document.getElementById("telefoni").value = profili.telefoni;
+  document.getElementById("departamenti").value = profili.departamenti;
+  document.getElementById("lekura").value = profili.lekura;
+  document.getElementById("alergjite").value = profili.alergjite;
+}
+
+// Butoni "Ruaj profilin"
+function ruajFormularinEProfilit(ngjarja) {
+  ngjarja.preventDefault(); // faqja nuk rifreskohet
+
+  const emriOk = validoEmrin();
+  const emailiOk = validoEmailin();
+  const telefoniOk = validoTelefonin();
+  const departamentiOk = validoDepartamentin();
+
+  if (!(emriOk && emailiOk && telefoniOk && departamentiOk)) {
+    njoftimiProfilit.textContent = "";
+    formulariProfilit.querySelector(".fushe-gabim").focus();
+    return;
+  }
+
+  const profili = {
+    emri: document.getElementById("emri").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    telefoni: document.getElementById("telefoni").value.trim(),
+    departamenti: document.getElementById("departamenti").value,
+    lekura: document.getElementById("lekura").value,
+    alergjite: document.getElementById("alergjite").value.trim()
+  };
+
+  if (ruajProfilin(profili)) {
+    shfaqProfilin(profili);
+    njoftimiProfilit.textContent = "Profili u ruajt në këtë shfletues.";
+  } else {
+    njoftimiProfilit.textContent = "Ky shfletues nuk lejon ruajtjen, prandaj profili nuk u ruajt.";
+  }
+}
+
+// Butoni "Ndrysho profilin": kthen formularin me të dhënat e vjetra
+function ndryshoProfilin() {
+  const profili = lexoProfilin();
+  if (profili !== null) {
+    plotesoFormularin(profili);
+  }
+  pamjaProfilit.hidden = true;
+  formulariProfilit.hidden = false;
+  njoftimiProfilit.textContent = "";
+  document.getElementById("emri").focus();
+}
+
+// Butoni "Fshi profilin": heq të dhënat dhe pastron formularin
+function fshiProfilin() {
+  try {
+    localStorage.removeItem(CELESI_PROFILIT);
+  } catch (gabimi) {
+    // nëse localStorage s'punon, s'ka asgjë për të fshirë
+  }
+  formulariProfilit.reset();
+  pamjaProfilit.hidden = true;
+  formulariProfilit.hidden = false;
+  njoftimiProfilit.textContent = "Profili u fshi.";
+  document.getElementById("emri").focus();
+}
+
+// Lidhim ngjarjet vetëm nëse jemi në profil.html
+if (formulariProfilit) {
+  formulariProfilit.addEventListener("submit", ruajFormularinEProfilit);
+  document.getElementById("butoni-ndrysho-profilin").addEventListener("click", ndryshoProfilin);
+  document.getElementById("butoni-fshi-profilin").addEventListener("click", fshiProfilin);
+
+  // Kur hapet faqja: nëse ka profil të ruajtur, e tregojmë
+  const profiliIRuajtur = lexoProfilin();
+  if (profiliIRuajtur !== null) {
+    shfaqProfilin(profiliIRuajtur);
+  }
 }

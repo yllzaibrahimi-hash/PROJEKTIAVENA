@@ -432,141 +432,77 @@ if (butoniHapKuizin) {
 
 /* =========================================================
    D. PROFILI I KLIENTIT (profil.html)
-   Profili ruhet vetëm në këtë shfletues me localStorage.
-   Përdorim sërish funksionet e validimit nga pjesa B
-   (validoEmrin, validoEmailin, validoTelefonin, validoDepartamentin),
-   sepse fushat kanë të njëjtat id.
+   Ruhet me localStorage, vetëm në shfletuesin e klientit.
+   Pa fjalëkalim: nuk ka server dhe nuk ka login të vërtetë.
    ========================================================= */
 
-const CELESI_PROFILIT = "avena-profili"; // emri me të cilin ruhet profili në localStorage
-
 const formulariProfilit = document.getElementById("formulari-profilit");
-const pamjaProfilit = document.getElementById("pamja-profilit");
-const teDhenatProfilit = document.getElementById("te-dhenat-profilit");
-const njoftimiProfilit = document.getElementById("njoftimi-profilit");
+const mesazhiProfilit = document.getElementById("mesazhi-profilit");
+const butoniFshijProfilin = document.getElementById("butoni-fshij-profilin");
+const celesiProfilit = "avena-profili";
+const fushatEProfilit = ["emri", "email", "telefoni"];
 
-// Lexon profilin e ruajtur; kthen null nëse nuk ka profil
-// (try/catch: disa shfletues e bllokojnë localStorage, p.sh. në modalitet privat)
-function lexoProfilin() {
+function shfaqMesazhinEProfilit(teksti) {
+  mesazhiProfilit.textContent = teksti;
+  mesazhiProfilit.hidden = false;
+}
+
+// Nëse profili ekziston, i mbushim fushat me të dhënat e ruajtura
+function ngarkoProfilin() {
+  let profili = null;
   try {
-    const teksti = localStorage.getItem(CELESI_PROFILIT);
-    return teksti === null ? null : JSON.parse(teksti);
+    profili = JSON.parse(localStorage.getItem(celesiProfilit));
   } catch (gabimi) {
-    return null;
+    return; // ruajtja e bllokuar ose e dhënë e prishur → fillojmë nga e para
   }
-}
-
-// Ruan profilin si tekst JSON; kthen true nëse u ruajt
-function ruajProfilin(profili) {
-  try {
-    localStorage.setItem(CELESI_PROFILIT, JSON.stringify(profili));
-    return true;
-  } catch (gabimi) {
-    return false;
+  if (!profili) {
+    return;
   }
+  fushatEProfilit.forEach(function (id) {
+    document.getElementById(id).value = profili[id] || "";
+  });
+  butoniFshijProfilin.hidden = false;
+  shfaqMesazhinEProfilit("Mirë se erdhët, " + profili.emri + "!");
 }
 
-// Shton një rresht (emërtimi + vlera) në listën e profilit
-function shtoRreshtProfili(etiketa, vlera) {
-  const dt = document.createElement("dt");
-  dt.textContent = etiketa;
-  const dd = document.createElement("dd");
-  dd.textContent = vlera; // textContent: teksti nuk lexohet si HTML
-  teDhenatProfilit.appendChild(dt);
-  teDhenatProfilit.appendChild(dd);
-}
-
-// Fsheh formularin dhe tregon profilin e ruajtur
-function shfaqProfilin(profili) {
-  teDhenatProfilit.innerHTML = "";
-  shtoRreshtProfili("Emri", profili.emri);
-  shtoRreshtProfili("Email", profili.email);
-  shtoRreshtProfili("Telefoni", profili.telefoni);
-  shtoRreshtProfili("Departamenti i preferuar", profili.departamenti);
-  shtoRreshtProfili("Lloji i lëkurës", profili.lekura === "" ? "Nuk e di" : profili.lekura);
-  shtoRreshtProfili("Alergji ose shënime", profili.alergjite === "" ? "(asnjë)" : profili.alergjite);
-
-  formulariProfilit.hidden = true;
-  pamjaProfilit.hidden = false;
-}
-
-// Mbush fushat e formularit me të dhënat e ruajtura (për "Ndrysho")
-function plotesoFormularin(profili) {
-  document.getElementById("emri").value = profili.emri;
-  document.getElementById("email").value = profili.email;
-  document.getElementById("telefoni").value = profili.telefoni;
-  document.getElementById("departamenti").value = profili.departamenti;
-  document.getElementById("lekura").value = profili.lekura;
-  document.getElementById("alergjite").value = profili.alergjite;
-}
-
-// Butoni "Ruaj profilin"
-function ruajFormularinEProfilit(ngjarja) {
-  ngjarja.preventDefault(); // faqja nuk rifreskohet
+function ruajProfilin(ngjarja) {
+  ngjarja.preventDefault();
 
   const emriOk = validoEmrin();
   const emailiOk = validoEmailin();
   const telefoniOk = validoTelefonin();
-  const departamentiOk = validoDepartamentin();
 
-  if (!(emriOk && emailiOk && telefoniOk && departamentiOk)) {
-    njoftimiProfilit.textContent = "";
+  if (!(emriOk && emailiOk && telefoniOk)) {
+    mesazhiProfilit.hidden = true;
     formulariProfilit.querySelector(".fushe-gabim").focus();
     return;
   }
 
-  const profili = {
-    emri: document.getElementById("emri").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    telefoni: document.getElementById("telefoni").value.trim(),
-    departamenti: document.getElementById("departamenti").value,
-    lekura: document.getElementById("lekura").value,
-    alergjite: document.getElementById("alergjite").value.trim()
-  };
+  const profili = {};
+  fushatEProfilit.forEach(function (id) {
+    profili[id] = document.getElementById(id).value.trim();
+  });
 
-  if (ruajProfilin(profili)) {
-    shfaqProfilin(profili);
-    njoftimiProfilit.textContent = "Profili u ruajt në këtë shfletues.";
-  } else {
-    njoftimiProfilit.textContent = "Ky shfletues nuk lejon ruajtjen, prandaj profili nuk u ruajt.";
-  }
-}
-
-// Butoni "Ndrysho profilin": kthen formularin me të dhënat e vjetra
-function ndryshoProfilin() {
-  const profili = lexoProfilin();
-  if (profili !== null) {
-    plotesoFormularin(profili);
-  }
-  pamjaProfilit.hidden = true;
-  formulariProfilit.hidden = false;
-  njoftimiProfilit.textContent = "";
-  document.getElementById("emri").focus();
-}
-
-// Butoni "Fshi profilin": heq të dhënat dhe pastron formularin
-function fshiProfilin() {
   try {
-    localStorage.removeItem(CELESI_PROFILIT);
+    localStorage.setItem(celesiProfilit, JSON.stringify(profili));
   } catch (gabimi) {
-    // nëse localStorage s'punon, s'ka asgjë për të fshirë
+    shfaqMesazhinEProfilit("Profili nuk u ruajt: shfletuesi e ka bllokuar ruajtjen.");
+    return;
   }
-  formulariProfilit.reset();
-  pamjaProfilit.hidden = true;
-  formulariProfilit.hidden = false;
-  njoftimiProfilit.textContent = "Profili u fshi.";
-  document.getElementById("emri").focus();
+  butoniFshijProfilin.hidden = false;
+  shfaqMesazhinEProfilit("Profili u ruajt, " + profili.emri + ".");
 }
 
-// Lidhim ngjarjet vetëm nëse jemi në profil.html
-if (formulariProfilit) {
-  formulariProfilit.addEventListener("submit", ruajFormularinEProfilit);
-  document.getElementById("butoni-ndrysho-profilin").addEventListener("click", ndryshoProfilin);
-  document.getElementById("butoni-fshi-profilin").addEventListener("click", fshiProfilin);
+function fshijProfilin() {
+  localStorage.removeItem(celesiProfilit);
+  formulariProfilit.reset();
+  fushatEProfilit.forEach(pastroGabim);
+  butoniFshijProfilin.hidden = true;
+  shfaqMesazhinEProfilit("Profili u fshi.");
+}
 
-  // Kur hapet faqja: nëse ka profil të ruajtur, e tregojmë
-  const profiliIRuajtur = lexoProfilin();
-  if (profiliIRuajtur !== null) {
-    shfaqProfilin(profiliIRuajtur);
-  }
+if (formulariProfilit) {
+  formulariProfilit.addEventListener("submit", ruajProfilin);
+  butoniFshijProfilin.addEventListener("click", fshijProfilin);
+  ngarkoProfilin();
 }

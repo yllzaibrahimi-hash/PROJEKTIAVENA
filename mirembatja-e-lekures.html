@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kujdes i përditshëm për lëkurën: pastrim, hidratim dhe mbrojtje nga dielli.">
+  <title>Mirëmbajtja e lëkurës | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html">Farmaci</a></li>
+          <li><a href="mirembajtja-e-lekures.html" aria-current="page">Mirëmbajtja e lëkurës</a></li>
+          <li><a href="vitamina.html">Vitamina</a></li>
+          <li><a href="suplemente.html">Suplemente fitnesi</a></li>
+          <li><a href="kontakti.html">Kontakt</a></li>
+          <li><a href="profil.html">Profili im</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Mirëmbajtja e lëkurës</h1>
+        <p>Kujdes i përditshëm për lëkurën: pastrim, hidratim dhe mbrojtje nga dielli. Nuk e dini çfarë lëkure keni? Provoni kuizin më poshtë.</p>
+      </div>
+    </section>
+
+    <section class="seksion seksion-ngjyre" aria-labelledby="titulli-kuizit">
+      <div class="permbajtesi kuiz-thirrja">
+        <h2 id="titulli-kuizit">Zbuloni llojin e lëkurës</h2>
+        <p>10 pyetje të shkurtra, rreth 2 minuta. Në fund merrni një ide se cilat produkte mund t'ju përshtaten.</p>
+        <button type="button" id="butoni-hap-kuizin" class="buton buton-madh">Zbuloni llojin e lëkurës</button>
+      </div>
+    </section>
+
+    <div class="sfondi-popup" id="sfondi-kuizit" hidden>
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-popup">
+        <button type="button" class="buton-mbyll" id="butoni-mbyll-kuizin" aria-label="Mbyll kuizin">×</button>
+        <h2 id="titulli-popup">Kuizi: lloji i lëkurës</h2>
+
+        <!-- PJESA E PYETJEVE -->
+        <div id="pjesa-pyetjeve">
+          <p class="numri-pyetjes" id="numri-pyetjes">Pyetja 1 nga 10</p>
+          <div class="shiriti-perparimit" aria-hidden="true">
+            <div class="shiriti-mbushja" id="shiriti-mbushja"></div>
+          </div>
+
+          <fieldset class="pyetja">
+            <legend id="teksti-pyetjes">Pyetja do të shfaqet këtu</legend>
+            <div class="shkalla">
+              <label><input type="radio" name="pergjigja" value="1"> <span>1<small>Aspak</small></span></label>
+              <label><input type="radio" name="pergjigja" value="2"> <span>2<small>Rrallë</small></span></label>
+              <label><input type="radio" name="pergjigja" value="3"> <span>3<small>Ndonjëherë</small></span></label>
+              <label><input type="radio" name="pergjigja" value="4"> <span>4<small>Shpesh</small></span></label>
+              <label><input type="radio" name="pergjigja" value="5"> <span>5<small>Gjithmonë</small></span></label>
+            </div>
+          </fieldset>
+          <p class="mesazh-gabimi" id="gabim-kuizi" role="alert"></p>
+
+          <div class="butonat-kuizit">
+            <button type="button" id="butoni-mbrapa" class="buton buton-dyte">Mbrapa</button>
+            <button type="button" id="butoni-vazhdo" class="buton">Vazhdo</button>
+          </div>
+        </div>
+
+        <!-- PJESA E REZULTATIT -->
+        <div id="pjesa-rezultatit" hidden>
+          <p class="rezultati-etiketa">Rezultati juaj:</p>
+          <p class="rezultati-lloji" id="rezultati-lloji"></p>
+          <p id="rezultati-pershkrimi"></p>
+          <p class="paralajmerim">Kjo analizë nuk është gjithmonë e saktë. Këshillohet të flisni me mjekun.</p>
+          <button type="button" id="butoni-rifillo" class="buton">Rifillo kuizin</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="seksion" aria-labelledby="titulli-produkteve">
+      <div class="permbajtesi">
+        <h2 id="titulli-produkteve">Produktet</h2>
+
+        <div class="kerkimi">
+          <label for="fusha-kerkimit">Kërko produkt sipas emrit</label>
+          <div class="kerkimi-rreshti">
+            <input type="search" id="fusha-kerkimit" name="kerkimi" placeholder="p.sh. krem, vitamina…" autocomplete="off">
+            <button type="button" id="butoni-shfaq-te-gjitha" class="buton buton-dyte">Shfaq të gjitha</button>
+          </div>
+          <p id="mesazhi-kerkimit" class="mesazh-kerkimi" role="status" hidden>Nuk u gjet asnjë produkt</p>
+        </div>
+
+        <div class="rrjeta rrjeta-produkte" id="lista-produkteve">
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/xhel.png" alt="Xhel pastrues për lëkurë të yndyrshme" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Xhel pastrues për lëkurë të yndyrshme</h3>
+          <p>Pastron yndyrën e tepërt pa e tharë lëkurën, për përdorim mëngjes e mbrëmje. P.sh. La Roche-Posay Effaclar.</p>
+          <p class="etiketa">Kategoria: Pastrim</p>
+          <p class="cmimi">14,90 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/ceramide.png" alt="Krem hidratues me ceramide" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem hidratues me ceramide</h3>
+          <p>Krem i lehtë që forcon barrierën e lëkurës dhe e mban të butë gjithë ditën. P.sh. CeraVe.</p>
+          <p class="etiketa">Kategoria: Hidratim</p>
+          <p class="cmimi">13,50 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/serum.png" alt="Serum me acid hialuronik" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Serum me acid hialuronik</h3>
+          <p>Disa pika para kremit tërheqin lagështinë dhe e bëjnë lëkurën më të freskët.</p>
+          <p class="etiketa">Kategoria: Serum</p>
+          <p class="cmimi">18,00 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/dielli.png" alt="Krem dielli SPF 50+" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem dielli SPF 50+</h3>
+          <p>Mbrojtje e lartë nga rrezet UVA dhe UVB, me teksturë që nuk lë njolla të bardha.</p>
+          <p class="etiketa">Kategoria: Mbrojtje nga dielli</p>
+          <p class="cmimi">16,40 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/micelar.png" alt="Ujë micelar për lëkurë sensitive" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Ujë micelar për lëkurë sensitive</h3>
+          <p>Heq grimin dhe papastërtitë pa fërkim dhe pa shpëlarje. P.sh. Bioderma Sensibio.</p>
+          <p class="etiketa">Kategoria: Heqje grimi</p>
+          <p class="cmimi">11,20 € <span>(çmim shembull)</span></p>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/balsam.png" alt="Balsam riparues për buzë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Balsam riparues për buzë</h3>
+          <p>Balsam i pasur që qetëson buzët e çara nga i ftohti dhe era.</p>
+          <p class="etiketa">Kategoria: Kujdes për buzët</p>
+          <p class="cmimi">4,90 € <span>(çmim shembull)</span></p>
+        </article>
+        </div>
+
+        <p class="shenim">Produktet e reja provojini fillimisht në një zonë të vogël të lëkurës.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <p><strong>Avena</strong> · farmaci e lagjes. Projekt shkollor, jo farmaci e vërtetë.</p>
+      <p>Çmimet janë vetëm shembuj. Emrat e markave përmenden vetëm si tekst.</p>
+      <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

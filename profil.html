@@ -37,7 +37,7 @@
     <section class="hyrja-faqes">
       <div class="permbajtesi">
         <h1>Profili im</h1>
-        <p>Ruani të dhënat tuaja që farmacisti t'ju njohë më shpejt: departamenti që ju intereson, lloji i lëkurës dhe alergjitë.</p>
+        <p>Ruani emrin, email-in dhe telefonin që të mos i shkruani sërish herën tjetër.</p>
       </div>
     </section>
 
@@ -46,16 +46,6 @@
         <div class="kartela kartela-formulari">
           <h2 id="titulli-profilit">Të dhënat e profilit</h2>
 
-          <!-- Pamja e profilit të ruajtur (shfaqet nga JavaScript-i) -->
-          <div id="pamja-profilit" class="pamja-profilit" hidden>
-            <dl id="te-dhenat-profilit" class="te-dhenat-profilit"></dl>
-            <div class="butonat-profilit">
-              <button type="button" id="butoni-ndrysho-profilin" class="buton">Ndrysho profilin</button>
-              <button type="button" id="butoni-fshi-profilin" class="buton buton-dyte">Fshi profilin</button>
-            </div>
-          </div>
-
-          <!-- Formulari i profilit -->
           <form id="formulari-profilit" novalidate>
             <p class="shenim">Fushat me * janë të detyrueshme.</p>
 
@@ -77,46 +67,20 @@
               <p class="mesazh-gabimi" id="gabim-telefoni"></p>
             </div>
 
-            <div class="fusha">
-              <label for="departamenti">Departamenti i preferuar *</label>
-              <select id="departamenti" name="departamenti" required aria-describedby="gabim-departamenti">
-                <option value="">Zgjidhni</option>
-                <option value="Farmaci">Farmaci</option>
-                <option value="Mirëmbajtja e lëkurës">Mirëmbajtja e lëkurës</option>
-                <option value="Vitamina">Vitamina</option>
-                <option value="Suplemente fitnesi">Suplemente fitnesi</option>
-              </select>
-              <p class="mesazh-gabimi" id="gabim-departamenti"></p>
+            <div class="butonat-profilit">
+              <button type="submit" class="buton">Ruaj profilin</button>
+              <button type="button" id="butoni-fshij-profilin" class="buton buton-dyte" hidden>Fshij profilin</button>
             </div>
-
-            <div class="fusha">
-              <label for="lekura">Lloji i lëkurës <span class="ndihme">(opsional)</span></label>
-              <select id="lekura" name="lekura">
-                <option value="">Nuk e di</option>
-                <option value="Lëkurë e thatë">Lëkurë e thatë</option>
-                <option value="Lëkurë normale / e përzier">Lëkurë normale / e përzier</option>
-                <option value="Lëkurë e yndyrshme">Lëkurë e yndyrshme</option>
-                <option value="Lëkurë sensitive">Lëkurë sensitive</option>
-              </select>
-              <p class="ndihme">Nuk e dini? Bëni <a href="mirembajtja-e-lekures.html">kuizin e lëkurës</a>.</p>
-            </div>
-
-            <div class="fusha">
-              <label for="alergjite">Alergji ose shënime <span class="ndihme">(opsional)</span></label>
-              <textarea id="alergjite" name="alergjite" rows="3"></textarea>
-            </div>
-
-            <button type="submit" class="buton">Ruaj profilin</button>
           </form>
 
-          <p id="njoftimi-profilit" class="njoftimi-profilit" role="status"></p>
+          <p id="mesazhi-profilit" class="njoftimi-profilit" role="status" hidden></p>
         </div>
 
         <aside class="kartela kartela-info" aria-labelledby="titulli-privatesia">
           <h2 id="titulli-privatesia">Ku ruhen të dhënat?</h2>
           <p>Profili ruhet vetëm në këtë shfletues, me <code>localStorage</code>. Nuk dërgohet askund dhe nuk ka fjalëkalim.</p>
           <p>Kushdo që përdor këtë kompjuter mund ta shohë, prandaj mos shkruani të dhëna sensitive.</p>
-          <p>Me butonin "Fshi profilin" të dhënat hiqen plotësisht.</p>
+          <p>Me butonin "Fshij profilin" të dhënat hiqen plotësisht.</p>
         </aside>
       </div>
     </section>

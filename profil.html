@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profili i klientit të farmacisë Avena.">
+  <title>Profili im | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html">Farmaci</a></li>
+          <li><a href="mirembajtja-e-lekures.html">Mirëmbajtja e lëkurës</a></li>
+          <li><a href="vitamina.html">Vitamina</a></li>
+          <li><a href="suplemente.html">Suplemente fitnesi</a></li>
+          <li><a href="kontakti.html">Kontakt</a></li>
+          <li><a href="profil.html" aria-current="page">Profili im</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Profili im</h1>
+        <p>Ruani të dhënat tuaja që farmacisti t'ju njohë më shpejt: departamenti që ju intereson, lloji i lëkurës dhe alergjitë.</p>
+      </div>
+    </section>
+
+    <section class="seksion" aria-labelledby="titulli-profilit">
+      <div class="permbajtesi kontakti-rrjeta">
+        <div class="kartela kartela-formulari">
+          <h2 id="titulli-profilit">Të dhënat e profilit</h2>
+
+          <!-- Pamja e profilit të ruajtur (shfaqet nga JavaScript-i) -->
+          <div id="pamja-profilit" class="pamja-profilit" hidden>
+            <dl id="te-dhenat-profilit" class="te-dhenat-profilit"></dl>
+            <div class="butonat-profilit">
+              <button type="button" id="butoni-ndrysho-profilin" class="buton">Ndrysho profilin</button>
+              <button type="button" id="butoni-fshi-profilin" class="buton buton-dyte">Fshi profilin</button>
+            </div>
+          </div>
+
+          <!-- Formulari i profilit -->
+          <form id="formulari-profilit" novalidate>
+            <p class="shenim">Fushat me * janë të detyrueshme.</p>
+
+            <div class="fusha">
+              <label for="emri">Emri dhe mbiemri *</label>
+              <input type="text" id="emri" name="emri" autocomplete="name" required aria-describedby="gabim-emri">
+              <p class="mesazh-gabimi" id="gabim-emri"></p>
+            </div>
+
+            <div class="fusha">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="gabim-email">
+              <p class="mesazh-gabimi" id="gabim-email"></p>
+            </div>
+
+            <div class="fusha">
+              <label for="telefoni">Telefoni * <span class="ndihme">(vetëm shifra, 8 deri 12)</span></label>
+              <input type="tel" id="telefoni" name="telefoni" autocomplete="tel" inputmode="numeric" required aria-describedby="gabim-telefoni">
+              <p class="mesazh-gabimi" id="gabim-telefoni"></p>
+            </div>
+
+            <div class="fusha">
+              <label for="departamenti">Departamenti i preferuar *</label>
+              <select id="departamenti" name="departamenti" required aria-describedby="gabim-departamenti">
+                <option value="">Zgjidhni</option>
+                <option value="Farmaci">Farmaci</option>
+                <option value="Mirëmbajtja e lëkurës">Mirëmbajtja e lëkurës</option>
+                <option value="Vitamina">Vitamina</option>
+                <option value="Suplemente fitnesi">Suplemente fitnesi</option>
+              </select>
+              <p class="mesazh-gabimi" id="gabim-departamenti"></p>
+            </div>
+
+            <div class="fusha">
+              <label for="lekura">Lloji i lëkurës <span class="ndihme">(opsional)</span></label>
+              <select id="lekura" name="lekura">
+                <option value="">Nuk e di</option>
+                <option value="Lëkurë e thatë">Lëkurë e thatë</option>
+                <option value="Lëkurë normale / e përzier">Lëkurë normale / e përzier</option>
+                <option value="Lëkurë e yndyrshme">Lëkurë e yndyrshme</option>
+                <option value="Lëkurë sensitive">Lëkurë sensitive</option>
+              </select>
+              <p class="ndihme">Nuk e dini? Bëni <a href="mirembajtja-e-lekures.html">kuizin e lëkurës</a>.</p>
+            </div>
+
+            <div class="fusha">
+              <label for="alergjite">Alergji ose shënime <span class="ndihme">(opsional)</span></label>
+              <textarea id="alergjite" name="alergjite" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="buton">Ruaj profilin</button>
+          </form>
+
+          <p id="njoftimi-profilit" class="njoftimi-profilit" role="status"></p>
+        </div>
+
+        <aside class="kartela kartela-info" aria-labelledby="titulli-privatesia">
+          <h2 id="titulli-privatesia">Ku ruhen të dhënat?</h2>
+          <p>Profili ruhet vetëm në këtë shfletues, me <code>localStorage</code>. Nuk dërgohet askund dhe nuk ka fjalëkalim.</p>
+          <p>Kushdo që përdor këtë kompjuter mund ta shohë, prandaj mos shkruani të dhëna sensitive.</p>
+          <p>Me butonin "Fshi profilin" të dhënat hiqen plotësisht.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <p><strong>Avena</strong> · farmaci e lagjes. Projekt shkollor, jo farmaci e vërtetë.</p>
+      <p>Çmimet janë vetëm shembuj. Emrat e markave përmenden vetëm si tekst.</p>
+      <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

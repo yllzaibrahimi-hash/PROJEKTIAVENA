@@ -1,10 +1,11 @@
 /* =========================================================
    Avena – JavaScript
-   Ky skedar ngarkohet në çdo faqe. Ka katër pjesë të ndara:
+   Ky skedar ngarkohet në çdo faqe. Ka pesë pjesë të ndara:
      A. Kërkimi i produkteve (faqet e departamenteve)
-     B. Validimi i formularit (kontakti.html)
+     B. Validimi i fushave (përdoret nga profili)
      C. Kuizi "Zbuloni llojin e lëkurës" (mirembajtja-e-lekures.html)
      D. Profili i klientit (profil.html)
+     E. Shporta (të gjitha faqet)
    Çdo pjesë fillon vetëm nëse elementet e saj ekzistojnë në faqe.
    ========================================================= */
 
@@ -57,6 +58,7 @@ if (fushaKerkimit) {
   fushaKerkimit.addEventListener("input", kerkoProduktet); // "input" = sa herë shkruhet një shkronjë
   butoniShfaqTeGjitha.addEventListener("click", shfaqTeGjithaProduktet);
 }
+
 
 
 /* =========================================================

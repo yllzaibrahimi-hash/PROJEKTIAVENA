@@ -20,7 +20,7 @@ Asnjë e dhënë nuk dërgohet; profili i klientit ruhet në shfletues (`localSt
 - Elmond Vishi
 - Rinora Visoka
 
-- Lënda: Programim ne WWWW · Profesori: Korab Rrmoku · Asistent: Dardan Shabani · Viti akademik: 2026/2027
+- Lënda: Programim në WWW · Profesori: Korab Rrmoku · Asistent: Dardan Shabani · Viti akademik: 2026/2027
 ## Si hapet projekti
 
 1. Shkarkoni ose klononi dosjen e projektit.
@@ -45,10 +45,12 @@ fonts/              Fraunces dhe DM Sans (skedarë .woff2 lokalë)
 README.md           Ky skedar
 ```
 
-## Tri funksionet e JavaScript-it
+## Funksionet e JavaScript-it
 
 Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `onclick` në HTML).
 Çdo pjesë fillon vetëm nëse elementet e saj ekzistojnë në faqen e hapur.
+Tri funksionalitetet kryesore janë **A** (kërkimi), **B** (validimi i formularit) dhe **C** (kuizi);
+**D** (profili) dhe **E** (shporta) janë shtesa.
 
 ### A. Kërkimi i produkteve (4 faqet e departamenteve)
 
@@ -86,6 +88,17 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
   `merrPergjigjenEZgjedhur()`, `shkoTePyetjaTjeter()`, `shkoTePyetjaMeParshme()`,
   `llogaritMesataren()`, `percaktoLlojinELekures()`, `shfaqRezultatin()`, `mbyllMeEsc()`.
 
+### D. Profili i klientit (profil.html)
+
+- Formulari ka pesë fusha: emri, email, telefoni, departamenti i preferuar dhe adresa. Validohet me
+  funksionet e pjesës B.
+- Kur të dhënat janë të sakta, profili ruhet si JSON në `localStorage` (çelësi `avena-profili`) dhe
+  shfaqet mesazhi i konfirmimit. Kur faqja hapet përsëri, fushat mbushen automatikisht.
+- Butoni **"Fshij profilin"** e fshin profilin dhe e pastron formularin.
+- Të gjitha mesazhet tregojnë se është vetëm demonstrim: të dhënat ruhen vetëm në këtë shfletues dhe
+  nuk dërgohen askund.
+- Funksionet: `ngarkoProfilin()`, `ruajProfilin()`, `fshijProfilin()`, `shfaqMesazhinEProfilit()`.
+
 ### E. Shporta (të gjitha faqet)
 
 - Çdo produkt ka butonin **"Shto në shportë"**. Butoni **"Shporta (n)"** në meny hap një pop-up me
@@ -98,19 +111,47 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
 
 ## Ndarja e punës
 
-| Anëtari | Detyrat |
-|---|---|
-| Yllza Ibrahimi | HTML i faqeve, kartelat e produkteve, footeri, faqja e profilit |
-| Elmond Vishi | CSS, dizajni responsive, kuizi i lëkurës, shporta |
-| Rinora Visoka | JavaScript: kërkimi, validimi i profilit, README dhe dokumentimi |
+| Anëtari | Faqet | JavaScript | CSS |
+|---|---|---|---|
+| Rinora Visoka | `index.html`, `farmaci.html` | A. Kërkimi i produkteve; E. Shporta | fontet, ngjyrat, header, menuja, baneri, "Pse Avena", footer |
+| Yllza Ibrahimi | `mirembajtja-e-lekures.html`, `vitamina.html` | C. Kuizi i lëkurës | kartelat, rrjeta e produkteve, fusha e kërkimit, pop-up-i i kuizit |
+| Elmond Vishi | `suplemente.html`, `profil.html` | B. Validimi i formularit; D. Profili | butonat, formulari, gabimet, pop-up-i i shportës, responsive, `:focus-visible` |
+
+`README.md`: secili anëtar shkruan pjesën e vet (për faqet, JavaScript-in dhe CSS-in që i ka). Punë e
+përbashkët: ideja dhe emri "Avena", zgjedhja e produkteve dhe e fotove, testimi i faqeve.
 
 ## Commit-et
 
-[Shtoni këtu lidhjen e repository-t dhe listën e commit-eve kryesore, p.sh.:]
+Repository: https://github.com/yllzaibrahimi-hash/PROJEKTIAVENA (lista e plotë: [commits](https://github.com/yllzaibrahimi-hash/PROJEKTIAVENA/commits/main)).
 
-- `[hash]` [Struktura fillestare e faqeve] – [Emri]
-- `[hash]` [Stili dhe menuja] – [Emri]
-- `[hash]` [Kërkimi, validimi dhe kuizi] – [Emri]
+**Rinora Visoka**
+- `bf47299` Kërkimi i produkteve në `script.js` (A)
+- `7f1d404` `index.html`
+- `9276775` `farmaci.html`
+- `40c501a` Stilet e përbashkëta (fontet, ngjyrat, header, footer)
+- `d4f6840` Produkte të reja te `farmaci.html`
+- `cd2e1fd` Butonat e shportës te `farmaci.html`
+- `282e759` `script.js` (shporta)
+
+**Yllza Ibrahimi**
+- `be909f0` Commit-i fillestar i repository-t
+- `0cbb400` `mirembajtja-e-lekures.html`
+- `3408381` `vitamina.html`
+- `710c9fc` Kuizi i llojit të lëkurës (C)
+- `f0e1eac` Teksti i footerit
+- `7d490fc`, `a8ad641` Butonat "Shto në shportë" te produktet
+- `d4e1d54` Stilet për titujt dhe shportën
+- `f8f66f4` Heqja e faqes së kontaktit
+
+**Elmond Vishi**
+- `95284dd` `suplemente.html`
+- `6d7dc5a` `profil.html`
+- `c38e56f`, `cde5893` Validimi dhe profili në `script.js` (B, D)
+- `fafde40` Stilet e profilit
+- `266e6f4` 24 produkte dhe shporta te `suplemente.html`
+- `8845aad` Departamenti dhe adresa te `profil.html`
+- `1b32fc1` Validimi i departamentit dhe adresës
+- `f377fa0` Mesazhet "demonstrim" te profili
 
 ## Burimet dhe licencat
 
@@ -135,7 +176,7 @@ Nuk përdoren logo ose foto nga faqet e markave.
 
 ## Deklarimi i përdorimit të AI-së
 
-- Mjeti i përdorur: Claude (Anthropic).
+
 - Ku është përdorur: në strukturën e HTML-së, CSS, funksionet JavaScript (kërkimi, validimi, kuizi), tekstet dhe fotot e produkteve, README dhe testimin.
 - Çfarë kemi vendosur dhe ndryshuar vetë: temën dhe emrin "Avena", departamentet, idenë e kuizit, zgjedhjen e produkteve dhe të fotove, si dhe rregullimet pas versionit të parë. Njohuritë nga ligjëratat na ndihmuan të vendosim çfarë të marrim nga propozimet e AI-së dhe çfarë jo, p.sh. kemi përdorur vetëm HTML, CSS dhe JavaScript të pastër, pa librari.
 - Çfarë kemi verifikuar: i kemi hapur të gjitha faqet në shfletues dhe kemi provuar menunë, kërkimin, formularin dhe kuizin, edhe në 360 px dhe 1000 px.

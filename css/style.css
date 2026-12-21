@@ -66,6 +66,15 @@ h3 {
   color: var(--teksti);
 }
 
+/* Fraunces pa shkronjat e anuara (p.sh. "n" te Avena del drejt) */
+h1,
+h2,
+h3,
+.logo-teksti,
+.slogani {
+  font-variation-settings: "WONK" 0;
+}
+
 h1 {
   font-size: clamp(2rem, 6vw, 3.2rem);
 }
@@ -263,8 +272,20 @@ a {
   align-items: center;
 }
 
+.titulli-avena {
+  margin-bottom: 0.25rem;
+}
+
+.slogani {
+  font-family: var(--font-titujt);
+  font-size: 1.4rem;
+  color: var(--jeshile);
+}
+
 .baneri-foto {
   width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   border-radius: var(--rrumbullakim);
   border: 1px solid var(--bezhe);
 }
@@ -298,6 +319,14 @@ a {
 .lexo-me-shume {
   font-weight: 600;
   color: var(--jeshile);
+}
+
+.produkt-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
 }
 
 .produkt {
@@ -414,17 +443,6 @@ textarea:focus-visible {
 
 .permbledhja ul {
   padding-left: 1.2rem;
-}
-
-.kontakti-rrjeta {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--hapesira);
-  align-items: start;
-}
-
-.kartela-info {
-  background-color: var(--bezhe-lehte);
 }
 
 /* ---------- 11. Seksioni "Pse Avena" ---------- */
@@ -612,6 +630,92 @@ textarea:focus-visible {
   border-radius: 10px;
 }
 
+/* ---------- Shporta ---------- */
+.menuja button.butoni-shporta {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--jeshile);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--jeshile);
+  font-family: var(--font-teksti);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menuja button.butoni-shporta:hover {
+  background-color: var(--sage-lehte);
+}
+
+.shto-ne-shporte {
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+}
+
+.lista-shportes {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.lista-shportes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--bezhe);
+}
+
+.shporta-emri {
+  font-weight: 600;
+}
+
+.shporta-cmimi {
+  font-weight: 700;
+  color: var(--jeshile);
+  text-align: right;
+}
+
+.shporta-sasia {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shporta-sasia button {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--jeshile);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--jeshile);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shporta-sasia button:hover {
+  background-color: var(--sage-lehte);
+}
+
+.shporta-hiq {
+  justify-self: end;
+  border: none;
+  background: none;
+  color: var(--gabim);
+  font-family: var(--font-teksti);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.totali-shportes {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
 /* ---------- 13. Fundi i faqes ---------- */
 .fundi {
   background-color: var(--jeshile);
@@ -624,6 +728,19 @@ textarea:focus-visible {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 var(--hapesira);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.fundi-kolone h2 {
+  margin-bottom: 0.5rem;
+  color: var(--e-bardhe);
+  font-family: var(--font-teksti);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .fundi p {
@@ -633,6 +750,11 @@ textarea:focus-visible {
 
 /* ---------- 14. Ekranet e mëdha (nga 700 px e lart) ---------- */
 @media (min-width: 700px) {
+  .fundi-brenda {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    align-items: center;
+  }
+
   .rrjeta-departamente {
     grid-template-columns: repeat(2, 1fr); /* 2 kolona → 2x2 */
   }
@@ -643,10 +765,6 @@ textarea:focus-visible {
 
   .pse-avena {
     grid-template-columns: 1.2fr 1fr;
-  }
-
-  .kontakti-rrjeta {
-    grid-template-columns: 2fr 1fr;
   }
 
   .baneri-brenda {
@@ -670,17 +788,4 @@ textarea:focus-visible {
   .popup {
     padding: 2.5rem 1rem 1rem;
   }
-}
-
-/* ---------- 15. Profili i klientit (profil.html) ---------- */
-.butonat-profilit {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.njoftimi-profilit {
-  font-weight: 600;
-  color: var(--jeshile);
-  margin: 1rem 0 0;
 }

@@ -508,3 +508,214 @@ if (formulariProfilit) {
   butoniFshijProfilin.addEventListener("click", fshijProfilin);
   ngarkoProfilin();
 }
+/* =========================================================
+   E. SHPORTA (sessionStorage)
+   Ruhet kur kalojmë nga një faqe në tjetrën (në të njëjtin tab)
+   dhe zbrazet kur bëhet refresh ose mbyllet tabi.
+   ========================================================= */
+
+const celesiShportes = "avena-shporta";
+const butoniShporta = document.getElementById("butoni-shporta");
+const numriShportes = document.getElementById("numri-shportes");
+const sfondiShportes = document.getElementById("sfondi-shportes");
+const listaShportes = document.getElementById("lista-shportes");
+const shportaBosh = document.getElementById("shporta-bosh");
+const totaliShportes = document.getElementById("totali-shportes");
+const vleraTotalit = document.getElementById("vlera-totalit");
+const butoniZbrazShporten = document.getElementById("butoni-zbraz-shporten");
+const butoniBlejTani = document.getElementById("butoni-blej-tani");
+const pjesaShportes = document.getElementById("pjesa-shportes");
+const pjesaBlerjes = document.getElementById("pjesa-blerjes");
+const butoniMbyllBlerjen = document.getElementById("butoni-mbyll-blerjen");
+
+// Nëse faqja u rifreskua, shporta zbrazet
+const navigimi = performance.getEntriesByType("navigation")[0];
+if (navigimi && navigimi.type === "reload") {
+  sessionStorage.removeItem(celesiShportes);
+}
+
+// Lexon shportën nga sessionStorage; kthen listë bosh nëse nuk ka asgjë
+function lexoShporten() {
+  try {
+    const shporta = JSON.parse(sessionStorage.getItem(celesiShportes));
+    return Array.isArray(shporta) ? shporta : [];
+  } catch (gabimi) {
+    return [];
+  }
+}
+
+function ruajShporten(shporta) {
+  try {
+    sessionStorage.setItem(celesiShportes, JSON.stringify(shporta));
+  } catch (gabimi) {
+    // ruajtja e bllokuar → shporta nuk ruhet, por faqja vazhdon të punojë
+  }
+}
+
+// 12.5 → "12,50 €"
+function formatoCmimin(numri) {
+  return numri.toFixed(2).replace(".", ",") + " €";
+}
+
+// "34,90 €" → 34.9
+function lexoCmimin(teksti) {
+  return parseFloat(teksti.replace(/[^\d,]/g, "").replace(",", "."));
+}
+
+function krijoButonin(teksti, etiketa, funksioni) {
+  const butoni = document.createElement("button");
+  butoni.type = "button";
+  butoni.textContent = teksti;
+  butoni.setAttribute("aria-label", etiketa);
+  butoni.addEventListener("click", funksioni);
+  return butoni;
+}
+
+// Ndryshon sasinë e një produkti (+1 ose -1); në 0 e heq nga shporta
+function ndryshoSasine(emri, ndryshimi) {
+  const shporta = lexoShporten();
+  const produkti = shporta.find(function (rreshti) {
+    return rreshti.emri === emri;
+  });
+  if (!produkti) {
+    return;
+  }
+  produkti.sasia += ndryshimi;
+  ruajShporten(shporta.filter(function (rreshti) {
+    return rreshti.sasia > 0;
+  }));
+  shfaqShporten();
+}
+
+function hiqNgaShporta(emri) {
+  ruajShporten(lexoShporten().filter(function (rreshti) {
+    return rreshti.emri !== emri;
+  }));
+  shfaqShporten();
+}
+
+// Rindërton numrin në meny dhe listën në pop-up
+function shfaqShporten() {
+  const shporta = lexoShporten();
+  let totalSasia = 0;
+  let totali = 0;
+
+  listaShportes.innerHTML = "";
+  shporta.forEach(function (rreshti) {
+    totalSasia += rreshti.sasia;
+    totali += rreshti.cmimi * rreshti.sasia;
+
+    const li = document.createElement("li");
+
+    const emri = document.createElement("span");
+    emri.className = "shporta-emri";
+    emri.textContent = rreshti.emri;
+
+    const cmimi = document.createElement("span");
+    cmimi.className = "shporta-cmimi";
+    cmimi.textContent = formatoCmimin(rreshti.cmimi * rreshti.sasia);
+
+    const sasia = document.createElement("span");
+    sasia.className = "shporta-sasia";
+    const numri = document.createElement("span");
+    numri.textContent = rreshti.sasia;
+    sasia.appendChild(krijoButonin("−", "Hiq një " + rreshti.emri, function () {
+      ndryshoSasine(rreshti.emri, -1);
+    }));
+    sasia.appendChild(numri);
+    sasia.appendChild(krijoButonin("+", "Shto një " + rreshti.emri, function () {
+      ndryshoSasine(rreshti.emri, 1);
+    }));
+
+    const hiq = krijoButonin("Hiq", "Hiq " + rreshti.emri + " nga shporta", function () {
+      hiqNgaShporta(rreshti.emri);
+    });
+    hiq.className = "shporta-hiq";
+
+    li.append(emri, cmimi, sasia, hiq);
+    listaShportes.appendChild(li);
+  });
+
+  numriShportes.textContent = totalSasia;
+  vleraTotalit.textContent = formatoCmimin(totali);
+  shportaBosh.hidden = shporta.length > 0;
+  totaliShportes.hidden = shporta.length === 0;
+  butoniZbrazShporten.hidden = shporta.length === 0;
+  butoniBlejTani.hidden = shporta.length === 0;
+}
+
+// Shton produktin e kartelës në shportë (ose rrit sasinë nëse ekziston)
+function shtoNeShporte(ngjarja) {
+  const butoni = ngjarja.currentTarget;
+  const kartela = butoni.closest(".produkt");
+  const emri = kartela.querySelector(".produkt-titulli").textContent.trim();
+  const cmimi = lexoCmimin(kartela.querySelector(".cmimi").textContent);
+
+  const shporta = lexoShporten();
+  const produkti = shporta.find(function (rreshti) {
+    return rreshti.emri === emri;
+  });
+  if (produkti) {
+    produkti.sasia++;
+  } else {
+    shporta.push({ emri: emri, cmimi: cmimi, sasia: 1 });
+  }
+  ruajShporten(shporta);
+  shfaqShporten();
+
+  // Konfirmim i shkurtër te butoni
+  butoni.textContent = "U shtua ✓";
+  setTimeout(function () {
+    butoni.textContent = "Shto në shportë";
+  }, 1200);
+}
+
+function hapShporten() {
+  shfaqShporten();
+  pjesaShportes.hidden = false; // gjithmonë hapet te shporta, jo te mesazhi i blerjes
+  pjesaBlerjes.hidden = true;
+  sfondiShportes.hidden = false;
+}
+
+function mbyllShporten() {
+  sfondiShportes.hidden = true;
+  butoniShporta.focus();
+}
+
+function zbrazShporten() {
+  ruajShporten([]);
+  shfaqShporten();
+}
+
+// "Blej tani": zbraz shportën dhe tregon mesazhin e suksesit (vetëm demonstrim, pa pagesë)
+function kryejBlerjen() {
+  zbrazShporten();
+  pjesaShportes.hidden = true;
+  pjesaBlerjes.hidden = false;
+  butoniMbyllBlerjen.focus();
+}
+
+if (butoniShporta) {
+  butoniBlejTani.addEventListener("click", kryejBlerjen);
+  butoniMbyllBlerjen.addEventListener("click", mbyllShporten);
+  document.querySelectorAll(".shto-ne-shporte").forEach(function (butoni) {
+    butoni.addEventListener("click", shtoNeShporte);
+  });
+  butoniShporta.addEventListener("click", hapShporten);
+  document.getElementById("butoni-mbyll-shporten").addEventListener("click", mbyllShporten);
+  butoniZbrazShporten.addEventListener("click", zbrazShporten);
+  // Mbyllet edhe me Esc ose me klikim mbi prapavijë
+  document.addEventListener("keydown", function (ngjarja) {
+    if (ngjarja.key === "Escape" && !sfondiShportes.hidden) {
+      mbyllShporten();
+    }
+  });
+  sfondiShportes.addEventListener("click", function (ngjarja) {
+    if (ngjarja.target === sfondiShportes) {
+      mbyllShporten();
+    }
+  });
+  // Kur kthehemi me butonin "mbrapa" të shfletuesit, rifreskojmë numrin
+  window.addEventListener("pageshow", shfaqShporten);
+  shfaqShporten();
+}

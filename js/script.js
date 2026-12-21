@@ -62,11 +62,8 @@ if (fushaKerkimit) {
 
 
 /* =========================================================
-   B. VALIDIMI I FORMULARIT
+   B. VALIDIMI I FUSHAVE
    ========================================================= */
-
-const formulari = document.getElementById("formulari-kontaktit");
-const permbledhja = document.getElementById("permbledhja");
 
 // Shfaq një mesazh gabimi poshtë fushës dhe e ngjyros kufirin
 function shfaqGabim(idFushes, mesazhi) {
@@ -132,6 +129,22 @@ function validoDepartamentin() {
   return true;
 }
 
+// Adresa: të paktën 5 karaktere dhe të paktën një shkronjë (p.sh. "Rruga e Lisave 12, Prishtinë")
+function validoAdresen() {
+  const adresa = document.getElementById("adresa").value.trim();
+
+  if (adresa.length < 5) {
+    shfaqGabim("adresa", "Adresa duhet të ketë të paktën 5 karaktere.");
+    return false;
+  }
+  if (!/\p{L}/u.test(adresa)) { // \p{L} = çdo shkronjë (përfshirë ë, ç)
+    shfaqGabim("adresa", "Adresa duhet të përmbajë edhe shkronja, jo vetëm numra.");
+    return false;
+  }
+  pastroGabim("adresa");
+  return true;
+}
+
 // Telefoni: vetëm shifra, nga 8 deri në 12
 function validoTelefonin() {
   const telefoni = document.getElementById("telefoni").value.trim();
@@ -143,76 +156,6 @@ function validoTelefonin() {
   }
   pastroGabim("telefoni");
   return true;
-}
-
-// Mesazhi: nuk është i detyrueshëm, por nëse shkruhet duhet të ketë të paktën 10 karaktere
-function validoMesazhin() {
-  const mesazhi = document.getElementById("mesazhi").value.trim();
-
-  if (mesazhi !== "" && mesazhi.length < 10) {
-    shfaqGabim("mesazhi", "Mesazhi duhet të ketë të paktën 10 karaktere.");
-    return false;
-  }
-  pastroGabim("mesazhi");
-  return true;
-}
-
-// Krijon një rresht <li> për përmbledhjen (me textContent, që teksti të mos lexohet si HTML)
-function shtoRreshtPermbledhjeje(lista, etiketa, vlera) {
-  const rreshti = document.createElement("li");
-  rreshti.textContent = etiketa + ": " + vlera;
-  lista.appendChild(rreshti);
-}
-
-// Tregon të dhënat e plotësuara dhe njoftimin se asgjë nuk u dërgua
-function shfaqPermbledhjen() {
-  permbledhja.innerHTML = ""; // pastrojmë përmbledhjen e vjetër
-
-  const titulli = document.createElement("h3");
-  titulli.textContent = "Përmbledhja e të dhënave";
-  permbledhja.appendChild(titulli);
-
-  const lista = document.createElement("ul");
-  shtoRreshtPermbledhjeje(lista, "Emri", document.getElementById("emri").value.trim());
-  shtoRreshtPermbledhjeje(lista, "Email", document.getElementById("email").value.trim());
-  shtoRreshtPermbledhjeje(lista, "Departamenti", document.getElementById("departamenti").value);
-  shtoRreshtPermbledhjeje(lista, "Telefoni", document.getElementById("telefoni").value.trim());
-
-  const mesazhi = document.getElementById("mesazhi").value.trim();
-  shtoRreshtPermbledhjeje(lista, "Mesazhi", mesazhi === "" ? "(pa mesazh)" : mesazhi);
-  permbledhja.appendChild(lista);
-
-  const njoftimi = document.createElement("p");
-  njoftimi.innerHTML = "<strong>Kjo është vetëm demonstrim: asgjë nuk u dërgua dhe nuk u ruajt.</strong>";
-  permbledhja.appendChild(njoftimi);
-
-  permbledhja.hidden = false;
-}
-
-// Funksioni kryesor: thirret kur shtypet butoni "Dërgo"
-function kontrolloFormularin(ngjarja) {
-  // Gjithmonë e ndalojmë dërgimin e vërtetë (rifreskimin e faqes)
-  ngjarja.preventDefault();
-
-  // I thërrasim të gjitha validimet, që të shfaqen të gjitha gabimet njëherësh
-  const emriOk = validoEmrin();
-  const emailiOk = validoEmailin();
-  const departamentiOk = validoDepartamentin();
-  const telefoniOk = validoTelefonin();
-  const mesazhiOk = validoMesazhin();
-
-  if (emriOk && emailiOk && departamentiOk && telefoniOk && mesazhiOk) {
-    shfaqPermbledhjen();
-  } else {
-    permbledhja.hidden = true; // fshehim përmbledhjen e vjetër nëse ka gabime
-    // Çojmë kursorin te fusha e parë me gabim
-    const fushaEPareGabim = formulari.querySelector(".fushe-gabim");
-    fushaEPareGabim.focus();
-  }
-}
-
-if (formulari) {
-  formulari.addEventListener("submit", kontrolloFormularin);
 }
 
 
@@ -442,7 +385,7 @@ const formulariProfilit = document.getElementById("formulari-profilit");
 const mesazhiProfilit = document.getElementById("mesazhi-profilit");
 const butoniFshijProfilin = document.getElementById("butoni-fshij-profilin");
 const celesiProfilit = "avena-profili";
-const fushatEProfilit = ["emri", "email", "telefoni"];
+const fushatEProfilit = ["emri", "email", "telefoni", "departamenti", "adresa"];
 
 function shfaqMesazhinEProfilit(teksti) {
   mesazhiProfilit.textContent = teksti;
@@ -473,8 +416,10 @@ function ruajProfilin(ngjarja) {
   const emriOk = validoEmrin();
   const emailiOk = validoEmailin();
   const telefoniOk = validoTelefonin();
+  const departamentiOk = validoDepartamentin();
+  const adresaOk = validoAdresen();
 
-  if (!(emriOk && emailiOk && telefoniOk)) {
+  if (!(emriOk && emailiOk && telefoniOk && departamentiOk && adresaOk)) {
     mesazhiProfilit.hidden = true;
     formulariProfilit.querySelector(".fushe-gabim").focus();
     return;

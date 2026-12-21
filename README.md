@@ -3,14 +3,15 @@
 ## Tema dhe qëllimi
 
 **Avena** është faqe interneti për një farmaci të imagjinuar të lagjes. Ka katër departamente
-(Farmaci, Mirëmbajtja e lëkurës, Vitamina, Suplemente fitnesi) dhe një faqe kontakti.
+(Farmaci, Mirëmbajtja e lëkurës, Vitamina, Suplemente fitnesi) dhe një faqe profili.
 
 Qëllimi i projektit është të tregojë përdorimin e **HTML-së semantike**, **CSS-së responsive**
 (Flexbox dhe Grid) dhe **JavaScript-it të pastër** për ndërveprim në faqe: kërkim, validim
-formulari dhe një kuiz në pop-up.
+formulari (profili) dhe një kuiz në pop-up.
 
-Projekti **nuk** ka backend, databazë, API, login, pagesa, shportë, React,
-librari të jashtme. Asnjë e dhënë nuk dërgohet; vetëm profili i klientit ruhet në shfletues (`localStorage`).
+Projekti **nuk** ka backend, databazë, API, login, pagesa, React, librari të jashtme.
+Asnjë e dhënë nuk dërgohet; profili i klientit ruhet në shfletues (`localStorage`), kurse shporta
+(vetëm demonstrim, pa pagesë) ruhet me `sessionStorage` dhe zbrazet kur bëhet refresh.
 Çmimet janë vetëm shembuj dhe emrat e markave përmenden vetëm si tekst.
 
 ## Autorët
@@ -32,11 +33,10 @@ Opsionale: në VS Code mund të përdoret shtesa "Live Server" (klik i djathtë 
 
 ```
 index.html          Ballina: baner, 4 departamentet (2x2), "Pse Avena"
-farmaci.html        6 produkte + kërkim
-mirembajtja-e-lekures.html       6 produkte + kërkim + kuizi "Zbuloni llojin e lëkurës"
-vitamina.html       6 produkte + kërkim
-suplemente.html     6 produkte + kërkim
-kontakti.html       Formulari "Regjistrohu ose na kontakto"
+farmaci.html        24 produkte + kërkim
+mirembajtja-e-lekures.html       24 produkte + kërkim + kuizi "Zbuloni llojin e lëkurës"
+vitamina.html       24 produkte + kërkim
+suplemente.html     24 produkte + kërkim
 profil.html         Profili i klientit (ruhet me localStorage, pa fjalëkalim)
 css/style.css       I gjithë stili (skedar i jashtëm)
 js/script.js        I gjithë JavaScript-i (skedar i jashtëm)
@@ -55,7 +55,7 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
 - Gjatë shkrimit (ngjarja `input`) krahasohet teksti me titullin e çdo kartele
   (`toLowerCase()` + `includes()`), dhe kartelat që nuk përputhen fshihen me `hidden`.
 - Kur nuk mbetet asnjë kartelë, shfaqet mesazhi **"Nuk u gjet asnjë produkt"**.
-- Butoni **"Shfaq të gjitha"** e pastron fushën dhe i kthen të 6 kartelat.
+- Butoni **"Shfaq të gjitha"** e pastron fushën dhe i kthen të 24 kartelat.
 - Funksionet: `kerkoProduktet()`, `shfaqTeGjithaProduktet()`.
 
 ### B. Validimi i formularit (kontakti.html)

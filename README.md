@@ -58,19 +58,19 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
 - Butoni **"Shfaq të gjitha"** e pastron fushën dhe i kthen të 24 kartelat.
 - Funksionet: `kerkoProduktet()`, `shfaqTeGjithaProduktet()`.
 
-### B. Validimi i formularit (kontakti.html)
+### B. Validimi i formularit (profil.html)
 
-- `preventDefault()` thirret gjithmonë, pra faqja nuk rifreskohet dhe asgjë nuk dërgohet.
+- `preventDefault()` e ndalon rifreskimin e faqes; asgjë nuk dërgohet.
 - Rregullat:
   - Emri: të paktën 3 karaktere pas `trim()` dhe pa numra.
   - Email: format `emri@domeni.ext` (shprehje e rregullt).
-  - Departamenti: jo opsioni bosh "Zgjidhni".
   - Telefoni: vetëm shifra, nga 8 deri në 12.
-  - Mesazhi: opsional, por nëse shkruhet, të paktën 10 karaktere.
-- Gabimi shfaqet poshtë fushës përkatëse. Kur gjithçka është në rregull, shfaqet përmbledhja e
-  të dhënave dhe teksti: *"Kjo është vetëm demonstrim: asgjë nuk u dërgua dhe nuk u ruajt."*
-- Funksionet: `validoEmrin()`, `validoEmailin()`, `validoDepartamentin()`, `validoTelefonin()`,
-  `validoMesazhin()`, `shfaqGabim()`, `pastroGabim()`, `shfaqPermbledhjen()`, `kontrolloFormularin()`.
+  - Departamenti i preferuar: fushë `select`, nuk lejohet opsioni bosh "Zgjidhni".
+  - Adresa: të paktën 5 karaktere, me të paktën një shkronjë.
+- Gabimi shfaqet poshtë fushës përkatëse. Kur gjithçka është në rregull, profili ruhet në
+  shfletues (`localStorage`).
+- Funksionet: `validoEmrin()`, `validoEmailin()`, `validoTelefonin()`, `validoDepartamentin()`, `validoAdresen()`,
+  `shfaqGabim()`, `pastroGabim()`, `ruajProfilin()`.
 
 ### C. Kuizi "Zbuloni llojin e lëkurës" (mirembajtja-e-lekures.html)
 
@@ -86,12 +86,23 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
   `merrPergjigjenEZgjedhur()`, `shkoTePyetjaTjeter()`, `shkoTePyetjaMeParshme()`,
   `llogaritMesataren()`, `percaktoLlojinELekures()`, `shfaqRezultatin()`, `mbyllMeEsc()`.
 
+### E. Shporta (të gjitha faqet)
+
+- Çdo produkt ka butonin **"Shto në shportë"**. Butoni **"Shporta (n)"** në meny hap një pop-up me
+  produktet, sasinë (− / +), çmimin për rresht, totalin dhe butonat "Blej tani" e "Zbraz shportën".
+  "Blej tani" e zbraz shportën dhe shfaq mesazhin "Blerja u krye me sukses" (vetëm demonstrim, pa pagesë).
+- Ruhet me `sessionStorage`: mbetet kur kalohet nga një departament në tjetrin, por zbrazet kur
+  faqja rifreskohet (kontrollohet me `performance.getEntriesByType("navigation")`) ose kur mbyllet tabi.
+- Funksionet: `lexoShporten()`, `ruajShporten()`, `shtoNeShporte()`, `ndryshoSasine()`,
+  `hiqNgaShporta()`, `kryejBlerjen()`, `shfaqShporten()`, `hapShporten()`, `mbyllShporten()`, `zbrazShporten()`.
+
 ## Ndarja e punës
 
 | Anëtari | Detyrat |
 |---|---|
-| [Emri 1] | [p.sh. HTML i faqeve, kartelat e produkteve] |
-| [Emri 2] | [p.sh. CSS, responsive, kuizi] |
+| Yllza Ibrahimi | HTML i faqeve, kartelat e produkteve, footeri, faqja e profilit |
+| Elmond Vishi | CSS, dizajni responsive, kuizi i lëkurës, shporta |
+| Rinora Visoka | JavaScript: kërkimi, validimi i profilit, README dhe dokumentimi |
 
 ## Commit-et
 
@@ -107,9 +118,7 @@ Të gjitha janë në `js/script.js`. Ngjarjet lidhen me `addEventListener` (pa `
 
 | Skedari | Burimi | Licenca |
 |---|---|---|
-| `images/banner.jpg` | Wikimedia Commons, "Interior of a CVS pharmacy store in Clayton, Georgia" | CC BY 4.0 |
 | `images/produkte/*.png` | Ilustrime në stil studioje, të krijuara me AI (Claude) për këtë projekt | pa kufizime nga palë të treta |
-| `images/familja.jpg` | [PLACEHOLDER: si më sipër] | [ ] |
 
 Fotot e gjeneruara me AI shënohen qartë si **"e gjeneruar me AI"**, me emrin e mjetit.
 Nuk përdoren logo ose foto nga faqet e markave.
@@ -122,14 +131,12 @@ Nuk përdoren logo ose foto nga faqet e markave.
 ### Burime të tjera
 
 - [MDN Web Docs](https://developer.mozilla.org/) – referencë për HTML, CSS dhe JavaScript.
-- [Shtoni burime të tjera që keni përdorur]
+
 
 ## Deklarimi i përdorimit të AI-së
 
-> Plotësojeni me të vërtetën.
-
-- **Mjeti/mjetet e përdorura:** [p.sh. emri i mjetit dhe versioni]
-- **Ku është përdorur:** [p.sh. struktura fillestare e HTML-së, CSS, funksionet JS, README, tekstet e produkteve]
-- **Çfarë kemi ndryshuar vetë:** [ ]
-- **Çfarë kemi verifikuar:** [p.sh. kemi testuar çdo funksion në shfletues, në 360 px dhe 1000 px, me tastierë (Tab/Esc), dhe kemi kontrolluar kodin rresht për rresht]
-- **Si e kuptojmë kodin:** [p.sh. mund ta shpjegojmë çdo funksion dhe ta ndryshojmë live]
+- Mjeti i përdorur: Claude (Anthropic).
+- Ku është përdorur: në strukturën e HTML-së, CSS, funksionet JavaScript (kërkimi, validimi, kuizi), tekstet dhe fotot e produkteve, README dhe testimin.
+- Çfarë kemi vendosur dhe ndryshuar vetë: temën dhe emrin "Avena", departamentet, idenë e kuizit, zgjedhjen e produkteve dhe të fotove, si dhe rregullimet pas versionit të parë. Njohuritë nga ligjëratat na ndihmuan të vendosim çfarë të marrim nga propozimet e AI-së dhe çfarë jo, p.sh. kemi përdorur vetëm HTML, CSS dhe JavaScript të pastër, pa librari.
+- Çfarë kemi verifikuar: i kemi hapur të gjitha faqet në shfletues dhe kemi provuar menunë, kërkimin, formularin dhe kuizin, edhe në 360 px dhe 1000 px.
+- Si e kuptojmë kodin: e kemi lexuar kodin bashkë me shpjegimin e tij, dhe mund t'i shpjegojmë funksionet kryesore e të bëjmë ndryshime të vogla live.

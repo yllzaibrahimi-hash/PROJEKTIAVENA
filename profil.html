@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Profili i klientit të farmacisë Avena.">
+  <meta name="description" content="Profili juaj si klient i farmacisë Avena.">
   <title>Profili im | Avena</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -26,8 +26,8 @@
           <li><a href="mirembajtja-e-lekures.html">Mirëmbajtja e lëkurës</a></li>
           <li><a href="vitamina.html">Vitamina</a></li>
           <li><a href="suplemente.html">Suplemente fitnesi</a></li>
-          <li><a href="kontakti.html">Kontakt</a></li>
           <li><a href="profil.html" aria-current="page">Profili im</a></li>
+          <li><button type="button" class="butoni-shporta" id="butoni-shporta">Shporta (<span id="numri-shportes">0</span>)</button></li>
         </ul>
       </nav>
     </div>
@@ -37,20 +37,19 @@
     <section class="hyrja-faqes">
       <div class="permbajtesi">
         <h1>Profili im</h1>
-        <p>Ruani emrin, email-in dhe telefonin që të mos i shkruani sërish herën tjetër.</p>
+        <p>Krijoni profilin tuaj si klient. Të dhënat ruhen vetëm në këtë shfletues dhe nuk dërgohen askund.</p>
       </div>
     </section>
 
     <section class="seksion" aria-labelledby="titulli-profilit">
-      <div class="permbajtesi kontakti-rrjeta">
-        <div class="kartela kartela-formulari">
-          <h2 id="titulli-profilit">Të dhënat e profilit</h2>
+      <div class="permbajtesi">
+        <div class="kartela">
+          <h2 id="titulli-profilit">Të dhënat e klientit</h2>
+          <p class="shenim">Fushat me * janë të detyrueshme.</p>
 
           <form id="formulari-profilit" novalidate>
-            <p class="shenim">Fushat me * janë të detyrueshme.</p>
-
             <div class="fusha">
-              <label for="emri">Emri dhe mbiemri *</label>
+              <label for="emri">Emri *</label>
               <input type="text" id="emri" name="emri" autocomplete="name" required aria-describedby="gabim-emri">
               <p class="mesazh-gabimi" id="gabim-emri"></p>
             </div>
@@ -67,30 +66,75 @@
               <p class="mesazh-gabimi" id="gabim-telefoni"></p>
             </div>
 
-            <div class="butonat-profilit">
-              <button type="submit" class="buton">Ruaj profilin</button>
-              <button type="button" id="butoni-fshij-profilin" class="buton buton-dyte" hidden>Fshij profilin</button>
+            <div class="fusha">
+              <label for="departamenti">Departamenti i preferuar *</label>
+              <select id="departamenti" name="departamenti" required aria-describedby="gabim-departamenti">
+                <option value="">Zgjidhni</option>
+                <option value="Farmaci">Farmaci</option>
+                <option value="Mirëmbajtja e lëkurës">Mirëmbajtja e lëkurës</option>
+                <option value="Vitamina">Vitamina</option>
+                <option value="Suplemente fitnesi">Suplemente fitnesi</option>
+              </select>
+              <p class="mesazh-gabimi" id="gabim-departamenti"></p>
             </div>
+
+            <div class="fusha">
+              <label for="adresa">Adresa * <span class="ndihme">(rruga, numri, qyteti)</span></label>
+              <input type="text" id="adresa" name="adresa" autocomplete="street-address" required aria-describedby="gabim-adresa">
+              <p class="mesazh-gabimi" id="gabim-adresa"></p>
+            </div>
+
+            <button type="submit" class="buton">Ruaj profilin</button>
+            <button type="button" class="buton buton-dyte" id="butoni-fshij-profilin" hidden>Fshij profilin</button>
           </form>
 
-          <p id="mesazhi-profilit" class="njoftimi-profilit" role="status" hidden></p>
+          <div id="mesazhi-profilit" class="permbledhja" role="status" hidden></div>
         </div>
-
-        <aside class="kartela kartela-info" aria-labelledby="titulli-privatesia">
-          <h2 id="titulli-privatesia">Ku ruhen të dhënat?</h2>
-          <p>Profili ruhet vetëm në këtë shfletues, me <code>localStorage</code>. Nuk dërgohet askund dhe nuk ka fjalëkalim.</p>
-          <p>Kushdo që përdor këtë kompjuter mund ta shohë, prandaj mos shkruani të dhëna sensitive.</p>
-          <p>Me butonin "Fshij profilin" të dhënat hiqen plotësisht.</p>
-        </aside>
       </div>
     </section>
+
   </main>
- <footer class="fundi">
+
+  <footer class="fundi">
     <div class="fundi-brenda">
-      <p><strong>Avena</strong> · farmaci e lagjes.</p>
-      <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+      <div class="fundi-teksti">
+        <p><strong>Avena</strong> · farmaci e lagjes.</p>
+        <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Adresa</h2>
+        <p>Rruga Maplewood 1428<br>Greenfield, NY 10458<br>(555) 019-4822</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Orari i punës</h2>
+        <p>E hënë - E premte: 08:30 - 18:30<br>E shtunë: 09:00 - 16:00<br>E diel: 10:00 - 14:00</p>
+      </div>
     </div>
   </footer>
+
+  <!-- Shporta (pop-up) -->
+  <div class="sfondi-popup" id="sfondi-shportes" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-shportes">
+      <button type="button" class="buton-mbyll" id="butoni-mbyll-shporten" aria-label="Mbyll shportën">×</button>
+      <h2 id="titulli-shportes">Shporta ime</h2>
+      <div id="pjesa-shportes">
+      <p id="shporta-bosh">Shporta është bosh.</p>
+      <ul class="lista-shportes" id="lista-shportes"></ul>
+      <p class="totali-shportes" id="totali-shportes" hidden>Totali: <strong id="vlera-totalit"></strong></p>
+      <p class="shenim">Kjo është vetëm demonstrim: nuk ka pagesë dhe asgjë nuk dërgohet.</p>
+      <div class="butonat-shportes">
+        <button type="button" class="buton" id="butoni-blej-tani" hidden>Blej tani</button>
+        <button type="button" class="buton buton-dyte" id="butoni-zbraz-shporten" hidden>Zbraz shportën</button>
+      </div>
+      </div>
+
+      <div id="pjesa-blerjes" class="permbledhja" role="status" hidden>
+        <h3>Blerja u krye me sukses (demonstrim)</h3>
+        <p>Faleminderit! Ky është vetëm demonstrim: nuk u bë pagesë e vërtetë dhe asgjë nuk u dërgua.</p>
+        <button type="button" class="buton" id="butoni-mbyll-blerjen">Mbyll</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>

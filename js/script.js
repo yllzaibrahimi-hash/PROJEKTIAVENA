@@ -407,7 +407,7 @@ function ngarkoProfilin() {
     document.getElementById(id).value = profili[id] || "";
   });
   butoniFshijProfilin.hidden = false;
-  shfaqMesazhinEProfilit("Mirë se erdhët, " + profili.emri + "!");
+  shfaqMesazhinEProfilit("Mirë se erdhët, " + profili.emri + "! (Demonstrim: profili është ruajtur vetëm në këtë shfletues.)");
 }
 
 function ruajProfilin(ngjarja) {
@@ -437,7 +437,7 @@ function ruajProfilin(ngjarja) {
     return;
   }
   butoniFshijProfilin.hidden = false;
-  shfaqMesazhinEProfilit("Profili u ruajt, " + profili.emri + ".");
+  shfaqMesazhinEProfilit("Profili u ruajt, " + profili.emri + ". Kjo është vetëm demonstrim: të dhënat ruhen vetëm në këtë shfletues dhe nuk dërgohen askund.");
 }
 
 function fshijProfilin() {
@@ -445,7 +445,7 @@ function fshijProfilin() {
   formulariProfilit.reset();
   fushatEProfilit.forEach(pastroGabim);
   butoniFshijProfilin.hidden = true;
-  shfaqMesazhinEProfilit("Profili u fshi.");
+  shfaqMesazhinEProfilit("Profili u fshi nga ky shfletues (demonstrim).");
 }
 
 if (formulariProfilit) {
